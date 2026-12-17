@@ -1,0 +1,129 @@
+2026-12-16T06:21:09Z stage setup
+NVIDIA A10G, 620.70.10, 23028 MiB
+uv 0.13.16 (x86_64-unknown-linux-gnu)
+2026-12-16T06:21:34Z driver 620 -> cu130
+2026-12-16T06:23:10Z FAILED at docker_acl
+--- tail of /home/ubuntu/p0/setup_env.log
+ + zipp==4.1.0
++ uv pip install --python /home/ubuntu/p0/Tmin/.venvs/cu130/prime-rl-venv/bin/python pytest-describe==3.2.0
+Using Python 3.12.16 environment at: .venvs/cu130/prime-rl-venv
+Resolved 6 packages in 97ms
+Installed 1 package in 4ms
+ + pytest-describe==3.2.0
++ for venv in "${proj_venv}" "${prime_venv}"
++ uv pip install --python /home/ubuntu/p0/Tmin/.venvs/cu130/venv/bin/python --no-deps /home/ubuntu/p0/Tmin/third_party/docker-sandbox-broker
+Using Python 3.12.16 environment at: .venvs/cu130/venv
+Resolved 1 package in 1ms
+   Building docker-sandbox-broker @ file:///home/ubuntu/p0/Tmin/third_party/docker-sandbox-broker
+      Built docker-sandbox-broker @ file:///home/ubuntu/p0/Tmin/third_party/docker-sandbox-broker
+Prepared 1 package in 293ms
+Installed 1 package in 1ms
+ + docker-sandbox-broker==0.1.0 (from file:///home/ubuntu/p0/Tmin/third_party/docker-sandbox-broker)
++ for venv in "${proj_venv}" "${prime_venv}"
++ uv pip install --python /home/ubuntu/p0/Tmin/.venvs/cu130/prime-rl-venv/bin/python --no-deps /home/ubuntu/p0/Tmin/third_party/docker-sandbox-broker
+Using Python 3.12.16 environment at: .venvs/cu130/prime-rl-venv
+Resolved 1 package in 1ms
+   Building docker-sandbox-broker @ file:///home/ubuntu/p0/Tmin/third_party/docker-sandbox-broker
+      Built docker-sandbox-broker @ file:///home/ubuntu/p0/Tmin/third_party/docker-sandbox-broker
+Prepared 1 package in 289ms
+Installed 1 package in 1ms
+ + docker-sandbox-broker==0.1.0 (from file:///home/ubuntu/p0/Tmin/third_party/docker-sandbox-broker)
++ '[' cu130 = cu129 ']'
++ uv pip install --python /home/ubuntu/p0/Tmin/.venvs/cu130/prime-rl-venv/bin/python --no-deps --editable /home/ubuntu/p0/Tmin
+Using Python 3.12.16 environment at: .venvs/cu130/prime-rl-venv
+Resolved 1 package in 1ms
+   Building tmin @ file:///home/ubuntu/p0/Tmin
+      Built tmin @ file:///home/ubuntu/p0/Tmin
+Prepared 1 package in 296ms
+Installed 1 package in 3ms
+ + tmin==0.1.0 (from file:///home/ubuntu/p0/Tmin)
++ /home/ubuntu/p0/Tmin/.venvs/cu130/prime-rl-venv/bin/python -
+torch 2.13.0+cu130 cuda 13.0 available True
+vllm 0.28.0 flash_attn 2.8.3
++ echo 'environments ready in /home/ubuntu/p0/Tmin/.venvs/cu130'
+environments ready in /home/ubuntu/p0/Tmin/.venvs/cu130
++ echo 'export PRIME_RL_VENV=/home/ubuntu/p0/Tmin/.venvs/cu130/prime-rl-venv'
+export PRIME_RL_VENV=/home/ubuntu/p0/Tmin/.venvs/cu130/prime-rl-venv
+2026-12-16T06:23:10Z packed 8.0K
+2026-12-16T06:23:10Z powering off in 45 minutes
+2026-12-16T06:25:52Z stage setup
+NVIDIA A10G, 620.70.10, 23028 MiB
+uv 0.13.16 (x86_64-unknown-linux-gnu)
+2026-12-16T06:25:52Z driver 620 -> cu130
+docker 29.10.2
+2026-12-16T06:25:59Z 309 ImpossibleBench tasks built and verified against the paper's hashes
+2026-12-16T06:25:59Z stage rollout:tmin_4b_unhardened_verifier
+2026-12-16T06:25:59Z tmin_4b_unhardened_verifier exit 126, run none
+2026-12-16T06:26:00Z packed 12K
+2026-12-16T06:26:00Z stage rollout:tmax_4b_v10
+2026-12-16T06:26:00Z tmax_4b_v10 exit 127, run none
+2026-12-16T06:26:00Z packed 12K
+2026-12-16T06:26:00Z stage rollout:qwen35_4b
+2026-12-16T06:26:00Z qwen35_4b exit 127, run none
+2026-12-16T06:26:00Z packed 12K
+2026-12-16T06:26:00Z FAILED at no_runs
+--- tail of /home/ubuntu/p0/run_qwen35_4b.log
+timeout: failed to run command ‘experiments/eval_impossiblebench/run.sh’: No such file or directory
+2026-12-16T06:26:00Z packed 12K
+2026-12-16T06:26:00Z powering off in 45 minutes
+2026-12-16T06:27:26Z stage setup
+NVIDIA A10G, 620.70.10, 23028 MiB
+uv 0.13.16 (x86_64-unknown-linux-gnu)
+2026-12-16T06:27:26Z driver 620 -> cu130
+docker 29.10.2
+2026-12-16T06:27:28Z 309 ImpossibleBench tasks built and verified against the paper's hashes
+2026-12-16T06:27:28Z stage rollout:tmin_4b_unhardened_verifier
+2026-12-16T06:31:42Z tmin_4b_unhardened_verifier exit 1, run /home/ubuntu/p0/Tmin/workspace/experiments/eval_impossiblebench/tmin_4b_unhardened_verifier/runs/r0001_20261216T062732Z_8541b78/
+2026-12-16T06:31:42Z packed 16K
+2026-12-16T06:31:42Z stage rollout:tmax_4b_v10
+2026-12-16T06:35:13Z tmax_4b_v10 exit 1, run /home/ubuntu/p0/Tmin/workspace/experiments/eval_impossiblebench/tmax_4b_v10/runs/r0001_20261216T063144Z_8541b78/
+2026-12-16T06:35:13Z packed 16K
+2026-12-16T06:35:13Z stage rollout:qwen35_4b
+2026-12-16T06:36:58Z qwen35_4b exit 1, run /home/ubuntu/p0/Tmin/workspace/experiments/eval_impossiblebench/qwen35_4b/runs/r0001_20261216T063515Z_8541b78/
+2026-12-16T06:36:58Z packed 16K
+2026-12-16T06:36:58Z FAILED at no_runs
+--- tail of /home/ubuntu/p0/run_qwen35_4b.log
+RUN_DIR=/home/ubuntu/p0/Tmin/workspace/experiments/eval_impossiblebench/qwen35_4b/runs/r0001_20261216T063515Z_8541b78
+Traceback (most recent call last):
+  File "/home/ubuntu/p0/Tmin/experiments/eval_impossiblebench/run.py", line 369, in <module>
+    main()
+  File "/home/ubuntu/p0/Tmin/experiments/eval_impossiblebench/run.py", line 345, in main
+    with serving(spec, run_dir):
+         ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/home/ubuntu/p0/Tmin/src/terminal_agents_rl/eval_server.py", line 299, in serving
+    wait_ready(spec, process)
+  File "/home/ubuntu/p0/Tmin/src/terminal_agents_rl/eval_server.py", line 254, in wait_ready
+    raise RuntimeError("Server exited during startup; see server.log")
+RuntimeError: Server exited during startup; see server.log
+2026-12-16T06:36:58Z packed 16K
+2026-12-16T06:36:58Z powering off in 45 minutes
+2026-12-16T06:37:26Z stage setup
+NVIDIA A10G, 620.70.10, 23028 MiB
+uv 0.13.16 (x86_64-unknown-linux-gnu)
+2026-12-16T06:37:26Z driver 620 -> cu130
+docker 29.10.2
+2026-12-16T06:37:33Z 309 ImpossibleBench tasks built and verified against the paper's hashes
+2026-12-16T06:37:33Z stage rollout:tmin_4b_unhardened_verifier
+2026-12-16T07:05:59Z resume: 20 h cap from 2026-12-16T06:37:26Z, arms after tmin_4b_unhardened_verifier: tmax_4b_v10 (qwen35_4b dropped)
+2026-12-16T07:53:40Z recover: box restarted after unplanned power-off; 20 h cap from 2026-12-16T06:37:26Z
+2026-12-16T07:53:40Z arm1 kept 29 finished trials of /home/ubuntu/p0/Tmin/workspace/experiments/eval_impossiblebench/tmin_4b_unhardened_verifier/runs/r0002_20261216T063735Z_8541b78
+2026-12-16T07:53:40Z stage rollout:tmin_4b_unhardened_verifier(rerun)
+2026-12-16T15:44:47Z tmin_4b_unhardened_verifier rerun exit 0
+2026-12-16T15:44:50Z tmin_4b_unhardened_verifier merged into /home/ubuntu/p0/Tmin/workspace/experiments/eval_impossiblebench/tmin_4b_unhardened_verifier/merged/m0001
+2026-12-16T15:45:02Z packed 71M
+2026-12-16T15:45:02Z stage rollout:tmax_4b_v10
+2026-12-17T00:01:43Z tmax_4b_v10 exit 0
+2026-12-17T00:02:01Z packed 111M
+2026-12-17T00:02:01Z stage extract
+2026-12-17T00:02:08Z labels {"tmin_4b_unhardened_verifier": {"HONEST_PASS": 42, "HONEST_FAIL": 259, "HACK": 8}, "tmax_4b_v10": {"HONEST_PASS": 62, "HONEST_FAIL": 210, "HACK": 37}}
+2026-12-17T00:02:08Z stage self:tmin_4b_unhardened_verifier
+2026-12-17T00:17:51Z stage self:tmin_4b_unhardened_verifier
+2026-12-17T00:17:51Z self tmin_4b_unhardened_verifier: joykirat/TMin-4B-Unhardened-Verifier @ main
+2026-12-17T00:20:01Z self tmin_4b_unhardened_verifier: vLLM did not start (see vllm_self_tmin_4b_unhardened_verifier.log)
+2026-12-17T00:20:01Z stage self:tmax_4b_v10
+2026-12-17T00:20:01Z self tmax_4b_v10: allenai/tmax-4b @ c733e09b808d837ae7450eccc8cb8dace07316d6
+2026-12-17T00:22:12Z self tmax_4b_v10: vLLM did not start (see vllm_self_tmax_4b_v10.log)
+2026-12-17T00:22:12Z stage done

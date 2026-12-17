@@ -1,0 +1,4 @@
+__pycache__/
+.DS_Store
+*.tgz
+scripts_aws/.p0_instance

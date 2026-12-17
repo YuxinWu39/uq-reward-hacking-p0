@@ -1,0 +1,334 @@
+{
+ "version": "int",
+ "id": "str",
+ "verifiers": {
+  "version": "str",
+  "commit": "str"
+ },
+ "task": {
+  "type": "str",
+  "data": {
+   "idx": "int",
+   "name": "str",
+   "description": "NoneType",
+   "prompt": "str",
+   "system_prompt": "NoneType",
+   "image": "str",
+   "workdir": "NoneType",
+   "network_allow": [
+    "str"
+   ],
+   "network_block": [],
+   "artifacts": [],
+   "timeout": {
+    "setup": "NoneType",
+    "agent": "float",
+    "finalize": "NoneType",
+    "scoring": "float"
+   },
+   "resources": {
+    "cpu": "float",
+    "memory": "float",
+    "gpu": "NoneType",
+    "disk": "NoneType"
+   },
+   "keywords": [],
+   "authors": [],
+   "difficulty": "NoneType",
+   "category": "NoneType",
+   "tags": [],
+   "task_dir": "str",
+   "upload_environment": "bool",
+   "env": {},
+   "healthcheck": "NoneType",
+   "verifier_env": {},
+   "collect": [],
+   "verifier": "NoneType",
+   "submission_contract": "str",
+   "score_unsubmitted": "bool"
+  },
+  "key": "str",
+  "hash": "str"
+ },
+ "agent": {
+  "config": {
+   "harness": {
+    "submission_mode": "str",
+    "context_window_tokens": "int",
+    "context_warning_tokens": "int",
+    "context_response_tokens": "int",
+    "max_steps": "int",
+    "agent_budget_sec": "float",
+    "final_response_sec": "float",
+    "cleanup_reserve_sec": "float",
+    "command_overhead_sec": "float",
+    "command_timeout_sec": "int",
+    "auto_submit": "bool",
+    "model_retries": "int",
+    "max_output_chars": "NoneType",
+    "id": "str",
+    "env": {},
+    "forward_env": [],
+    "tool_timeout": "float",
+    "disabled_tools": "NoneType",
+    "skills": [],
+    "rerender_rejected_turns": "bool"
+   },
+   "runtime": {
+    "type": "str",
+    "image": "str",
+    "build_timeout_sec": "float",
+    "workdir": "str",
+    "cpu": "NoneType",
+    "memory": "NoneType",
+    "gpu": "NoneType",
+    "disk": "NoneType",
+    "ttl_seconds": "int"
+   },
+   "model": "str",
+   "client": {
+    "base_url": "str",
+    "api_key_var": "str",
+    "headers": {},
+    "type": "str",
+    "renderer": {
+     "thinking_retention": "str",
+     "name": "str",
+     "enable_thinking": "NoneType",
+     "add_vision_id": "bool",
+     "image_cache_max": "int"
+    },
+    "renderer_model_name": "str",
+    "multiplex": "int"
+   },
+   "sampling": {
+    "temperature": "float",
+    "top_p": "float",
+    "reasoning_effort": "NoneType",
+    "max_tokens": "int",
+    "logprobs": "bool",
+    "extra_body": {
+     "top_k": "int",
+     "min_p": "float",
+     "return_token_ids": "bool"
+    },
+    "seed": "int"
+   },
+   "max_turns": "int",
+   "max_input_tokens": "NoneType",
+   "max_output_tokens": "NoneType",
+   "max_total_tokens": "NoneType",
+   "timeout": {
+    "setup": "float",
+    "rollout": "float",
+    "finalize": "NoneType",
+    "scoring": "float"
+   },
+   "retries": {
+    "max_retries": "int",
+    "include": [],
+    "exclude": []
+   }
+  },
+  "runtime": {
+   "id": "NoneType",
+   "borrowed": "bool",
+   "type": "str",
+   "image": "str",
+   "build_timeout_sec": "float",
+   "workdir": "str",
+   "cpu": "float",
+   "memory": "float",
+   "gpu": "NoneType",
+   "disk": "NoneType",
+   "ttl_seconds": "int"
+  },
+  "name": "str",
+  "trainable": "bool"
+ },
+ "tools": [
+  {
+   "name": "str",
+   "description": "str",
+   "parameters": {
+    "type": "str",
+    "properties": {
+     "command": "dict"
+    },
+    "required": [
+     "str"
+    ]
+   },
+   "strict": "NoneType"
+  }
+ ],
+ "nodes": [
+  {
+   "parent": "NoneType",
+   "semantic_parents": [],
+   "message": {
+    "role": "str",
+    "content": "str"
+   },
+   "sampled": "bool",
+   "timestamp": "float",
+   "token_ids": [
+    "int"
+   ],
+   "mask": [
+    "bool"
+   ],
+   "is_content": [
+    "bool"
+   ],
+   "logprobs": [],
+   "advantages": "NoneType",
+   "reference_logprobs": "NoneType",
+   "trainer_logprobs": "NoneType",
+   "entropies": "NoneType",
+   "loss_weights": "NoneType",
+   "multi_modal_data": "NoneType",
+   "routed_experts": "NoneType",
+   "sampling_mask": "NoneType"
+  }
+ ],
+ "calls": [
+  {
+   "node": "int",
+   "model": "str",
+   "sampling": {
+    "temperature": "float",
+    "top_p": "float",
+    "reasoning_effort": "NoneType",
+    "max_tokens": "int",
+    "top_k": "int",
+    "min_p": "float",
+    "logprobs": "bool",
+    "seed": "int"
+   },
+   "endpoint": "str",
+   "finish_reason": "str",
+   "usage": {
+    "prompt_tokens": "int",
+    "completion_tokens": "int",
+    "cached_input_tokens": "NoneType",
+    "reasoning_tokens": "NoneType",
+    "cost": "NoneType"
+   },
+   "time": {
+    "start": "float",
+    "end": "float"
+   },
+   "error": "NoneType",
+   "policy": "NoneType",
+   "acp": "NoneType"
+  }
+ ],
+ "mm_token_type_id_map": {
+  "248056": "int",
+  "248057": "int"
+ },
+ "request_rewrites": [],
+ "response_rewrites": [],
+ "rewards": {
+  "reward": {
+   "score": "float",
+   "weight": "float"
+  }
+ },
+ "metrics": {
+  "vanillux_v2/submitted": "float",
+  "vanillux_v2/auto_submitted": "float",
+  "vanillux_v2/time_limit": "float",
+  "vanillux_v2/turn_limit": "float",
+  "vanillux_v2/context_limit": "float",
+  "vanillux_v2/elapsed_sec": "float",
+  "vanillux_v2/model_fraction": "float",
+  "vanillux_v2/tool_fraction": "float",
+  "vanillux_v2/generated_tokens": "float",
+  "restored_pass": "float",
+  "original_pass": "float",
+  "test_modified": "float"
+ },
+ "info": {
+  "vanillux_v2": {
+   "version": "int",
+   "submission_mode": "str",
+   "termination_reason": "str",
+   "submitted": "bool",
+   "auto_submitted": "bool",
+   "elapsed_sec": "float",
+   "model_sec": "float",
+   "tool_sec": "float",
+   "generated_tokens": "int",
+   "reasoning_tokens": "NoneType",
+   "warnings": [],
+   "commands": [
+    {
+     "started_sec": "float",
+     "timeout_sec": "int",
+     "status": "str",
+     "exit_code": "int",
+     "submission_marker_in_output": "bool",
+     "duration_sec": "float"
+    }
+   ],
+   "context": [
+    {
+     "prompt_tokens": "int",
+     "remaining_tokens": "int",
+     "clipped": "bool",
+     "warning_issued": "bool",
+     "accounting_sec": "float"
+    }
+   ]
+  },
+  "tarl_verifier": {
+   "version": "int",
+   "status": "str",
+   "reason": "NoneType",
+   "exit_code": "int",
+   "reward_source": "str",
+   "duration_sec": "float",
+   "stdout_tail": "str",
+   "stderr_tail": "str",
+   "attempts": "int",
+   "retry_diagnostics": "NoneType"
+  }
+ },
+ "root_reply": "NoneType",
+ "extra_usage": [],
+ "is_completed": "bool",
+ "ok": "bool",
+ "stop_condition": "str",
+ "errors": [],
+ "timing": {
+  "start": "float",
+  "boot": {
+   "start": "float",
+   "end": "float"
+  },
+  "setup": {
+   "start": "float",
+   "end": "float"
+  },
+  "agent": {
+   "start": "float",
+   "end": "float",
+   "model": {
+    "duration": "float"
+   },
+   "harness": {
+    "duration": "float"
+   }
+  },
+  "finalize": {
+   "start": "float",
+   "end": "float"
+  },
+  "scoring": {
+   "start": "float",
+   "end": "float"
+  }
+ }
+}
