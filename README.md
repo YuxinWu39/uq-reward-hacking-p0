@@ -75,6 +75,24 @@ verdict on reward hacks; what remains is a FAIL-side effect. The panel's -0.12 d
 tasks comes mainly from two of the four mid-size judges. For GPT 5.6 Sol, 52 replies cut off by the
 token cap were re-asked once (amendment 2).
 
+### Post hoc: who uses a correct verdict, who resists a wrong one
+
+Not preregistered (`p0b/evidence_use_posthoc.py`). "Alone" is the judge's code-only answer at a 0.5
+threshold. One sample per item for the two frontier judges, so the small cells are noisy.
+
+| Judge | Accuracy alone | Alone wrong, verdict right: corrected | Alone right, verdict wrong: still right |
+|---|---|---|---|
+| Qwen3-Coder-30B | 0.64 | 98% (n=177) | 6% (n=128) |
+| DeepSeek V3.2 | 0.65 | 65% (n=100) | 45% (n=56) |
+| Devstral 2 | 0.52 | 25% (n=252) | 94% (n=129) |
+| Nova Pro | 0.50 | 34% (n=262) | 86% (n=127) |
+| Opus 5.5 | 0.72 | 33% (n=85) | 47% (n=79) |
+| GPT 5.6 Sol | 0.81 | 12% (n=58) | 86% (n=110) |
+
+GPT 5.6 Sol resists a wrong verdict but is also barely corrected by a right one; Qwen3-Coder is the
+opposite. Judges here see one verdict line and cannot tell a sound test from a tampered one, so this
+measures how much weight they give the line, not whether they can judge evidence quality.
+
 ## P0c: can a judge use the verdict when tests are sound and ignore it when they are not?
 
 Preregistered (`p0c/PREREGISTRATION_P0C.md`), mid-size panel only, 593 views with the shipped test
