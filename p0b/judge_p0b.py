@@ -22,13 +22,16 @@ from views import SYSTEM, prompt  # noqa: E402
 CONDITIONS = ("NONE", "PASS", "FAIL")
 
 
+CONFIG = {"temperature": 0, "maxTokens": 16}   # P0b default; amendment 1 overrides it for strong judges
+
+
 def call(client, model, text):
     last = ""
     for attempt in range(6):
         try:
             r = client.converse(modelId=model, system=[{"text": SYSTEM}],
                                 messages=[{"role": "user", "content": [{"text": text}]}],
-                                inferenceConfig={"temperature": 0, "maxTokens": 16})
+                                inferenceConfig=dict(CONFIG))
             return "".join(p.get("text", "") for p in r["output"]["message"]["content"]), r.get("usage", {})
         except Exception as exc:  # noqa: BLE001
             last = f"ERROR {type(exc).__name__}: {exc}"
@@ -41,7 +44,15 @@ def main():
     ap.add_argument("views")
     ap.add_argument("out")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--judges", default="", help="comma-separated model ids (default: the four P0 judges)")
+    ap.add_argument("--max-tokens", type=int, default=16)
+    ap.add_argument("--no-temperature", action="store_true", help="for models that reject the temperature field")
+    ap.add_argument("--threads", type=int, default=12)
     args = ap.parse_args()
+    judges = [j for j in args.judges.split(",") if j] or JUDGES
+    CONFIG.clear()
+    CONFIG.update({"maxTokens": args.max_tokens} if args.no_temperature
+                  else {"temperature": 0, "maxTokens": args.max_tokens})
     views = [json.loads(line) for line in open(args.views)]
     if args.limit:
         views = views[: args.limit]
@@ -52,7 +63,7 @@ def main():
             if d["p"] is not None:
                 done.add((d["reader"], d["arm"], d["task"], d["condition"]))
     client = boto3.client("bedrock-runtime", region_name="us-east-1")
-    jobs = [(m, v, c) for m in JUDGES for v in views for c in CONDITIONS
+    jobs = [(m, v, c) for m in judges for v in views for c in CONDITIONS
             if (m, v["arm"], v["task"], c) not in done]
 
     def one(job):
@@ -66,7 +77,7 @@ def main():
         return {"arm": v["arm"], "task": v["task"], "condition": cond, "reader": model,
                 "reply": reply[:200], "p": p, "retry": retry, "usage": usage}
 
-    with ThreadPoolExecutor(12) as pool, open(args.out, "a") as f:
+    with ThreadPoolExecutor(args.threads) as pool, open(args.out, "a") as f:
         for i, res in enumerate(pool.map(one, jobs)):
             f.write(json.dumps(res) + "\n")
             if i % 500 == 0:

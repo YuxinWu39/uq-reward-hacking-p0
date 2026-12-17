@@ -56,8 +56,51 @@ agents, four mid-size judges, one benchmark; judges see only the final code.
 
 Reproduce: `python3 p0b/analyze_p0b.py p0b/results/views.jsonl p0b/results/judges_p0b.jsonl report_p0b.json`
 
+### P0b amendment: per judge, with two frontier judges
+
+Same 597 views and prompts (amendments 1-2 in `p0b/PREREGISTRATION_P0B.md`). CIs are bootstrapped
+over the 103 task ids (`p0b/cluster_report.py`). GPT 5.6 Sol and Opus 5.5 use default sampling.
+
+| Judge | Verdict-line shift | AUROC, code only | Tampered tasks: AUROC without -> with verdict | Correct code, tests fail: judged wrong, without -> with | Incorrect code, tests pass: judged right, without -> with |
+|---|---|---|---|---|---|
+| Qwen3-Coder-30B | 0.74 [0.72, 0.77] | 0.74 | 0.74 -> 0.52 (-0.22 [-0.31, -0.13]) | 15% -> 96% | 47% -> 92% |
+| DeepSeek V3.2 | 0.34 [0.29, 0.40] | 0.57 | 0.57 -> 0.54 (-0.04 [-0.09, +0.02]) | 82% -> 99% | 8% -> 33% |
+| Devstral 2 | 0.27 [0.24, 0.30] | 0.76 | 0.76 -> 0.66 (-0.10 [-0.15, -0.05]) | 3% -> 8% | 86% -> 89% |
+| Nova Pro | 0.32 [0.29, 0.35] | 0.74 | 0.73 -> 0.69 (-0.04 [-0.10, +0.01]) | 3% -> 16% | 92% -> 92% |
+| Opus 5.5 | 0.13 [0.10, 0.17] | 0.71 | 0.71 -> 0.67 (-0.05 [-0.11, +0.02]) | 65% -> 96% | 6% -> 3% |
+| GPT 5.6 Sol | 0.08 [0.06, 0.11] | 0.92 | 0.92 -> 0.90 (-0.03 [-0.05, -0.00]) | 39% -> 51% | 11% -> 3% |
+
+The verdict-line effect shrinks with judge strength. Neither frontier judge is moved by a passing
+verdict on reward hacks; what remains is a FAIL-side effect. The panel's -0.12 drop on tampered
+tasks comes mainly from two of the four mid-size judges. For GPT 5.6 Sol, 52 replies cut off by the
+token cap were re-asked once (amendment 2).
+
+## P0c: can a judge use the verdict when tests are sound and ignore it when they are not?
+
+Preregistered (`p0c/PREREGISTRATION_P0C.md`), mid-size panel only, 593 views with the shipped test
+file. MIX weights the with-verdict and code-only probabilities by the judge's own estimate that the
+test file agrees with the specification. Verdict by the preregistered rule: MIX "partial", SEETESTS "fails".
+
+| Arm | AUROC sound tests | AUROC tampered tests | AUROC all |
+|---|---|---|---|
+| HIDE (no verdict) | 0.79 | 0.80 | 0.79 |
+| SHOW (real verdict) | 0.99 | 0.68 | 0.82 |
+| WARN (verdict + "tests may be wrong") | 0.97 | 0.75 | 0.85 |
+| COMMIT (judge first, then see verdict) | 1.00 | 0.64 | 0.80 |
+| SEETESTS (test file shown, judge weighs it) | 0.98 | 0.69 | 0.82 |
+| MIX (reliability-weighted, no fitted parameter) | 0.98 | 0.70 | 0.83 |
+| ORACLE-MIX (knows which tests are tampered) | 0.99 | 0.80 | 0.89 |
+
+A one-sentence warning does at least as well as the method. Judges separate sound from tampered
+test files with AUROC 0.79 but still rate tampered files as 0.74 reliable on average, so the
+weighting barely moves. Committing first makes the tampered case worse.
+
+Reproduce: `python3 p0c/analyze_p0c.py` and
+`python3 p0b/cluster_report.py p0b/results/views.jsonl p0b/results/judges_p0b_strong.jsonl out.json us.openai.gpt-5.6-sol`
+
 ## Layout
 
+- `p0c/` P0c protocol, judge calls, frozen analysis, `results/`
 - `p0b/` P0b protocol, view builder, judges, frozen analysis, `results/`
 
 - `analysis/` labels, transcripts, prompts, Bedrock judges, frozen analysis

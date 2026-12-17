@@ -77,4 +77,26 @@ Everything is reported whatever it shows.
 
 ## Amendments
 
-(none)
+- 2026-12-16 21:50 PST, amendment 1 (written after the four-judge results above were seen, before
+  any strong-judge call on the P0b views; only a plumbing call on an unrelated toy prompt was made).
+  Extension to two frontier judges, to test whether the verdict-line effect is limited to
+  mid-size judges.
+  - Judges: `us.openai.gpt-5.6-sol` and `us.anthropic.claude-opus-5-5` (Bedrock Converse), same
+    597 views, same three conditions, same prompts, one strict retry for a reply without an integer.
+    Both reject the `temperature` field, so default sampling is used; `maxTokens` is 2048 because
+    hidden reasoning counts against the cap (16 tokens returned no text for Opus). Default reasoning effort.
+  - Reported per judge (not only as a panel), with `p0b/cluster_report.py`: bootstrap clustered on
+    the 103 task ids (2000 resamples, seed 0), because a task's variants and the two arms are not
+    independent. The four mid-size judges are re-reported the same way for comparison.
+  - Per-judge descriptive verdict: the same rule as above applied to that judge's own probabilities.
+  - Prediction recorded now: the verdict-line shift is smaller for both frontier judges than for the
+    mid-size panel (0.42) but above 0.10, and the tampered-task AUROC still drops when the real verdict is shown.
+    "Robust" = shift <= 0.10 and tampered AUROC(REAL) - AUROC(NONE) has a CI including 0 or above.
+  - Caveats: the prompts were written with an Anthropic model, the same vendor as one judge; sampling
+    is not deterministic for these two judges; one call per view and condition.
+- 2026-12-16 23:05 PST, amendment 2 (GPT 5.6 Sol run in progress; only parse counts and token
+  usage inspected, no probability read). About 5% of GPT replies are empty because hidden reasoning
+  used the whole 2048-token cap, which would fail the 95% parse check. After the run finishes, each
+  view/condition still without an integer is asked again once with `maxTokens` 8192 and otherwise
+  identical settings. Rows from this pass are the later rows in the file; the parse rate before the
+  pass is reported beside the final one.

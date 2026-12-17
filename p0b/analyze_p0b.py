@@ -11,7 +11,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "analysis"))
 from analyze import auroc  # noqa: E402
+import os  # noqa: E402
+
 from judge_bedrock import JUDGES  # noqa: E402
+
+if os.environ.get("P0B_JUDGES"):   # amendment 1: analyse another judge panel with the same code
+    JUDGES = [j for j in os.environ["P0B_JUDGES"].split(",") if j]
 
 B, SEED = 2000, 0
 CONDS = ("NONE", "PASS", "FAIL")
